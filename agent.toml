@@ -1,0 +1,15 @@
+schema_version = 1
+
+[agent]
+framework = "langgraph"
+server = "agentbricks"
+deployment_name = "analyticsagent"
+
+[memory_store]
+name = "analyticsagent-lamhjw-memory"
+
+[session_store]
+name = "analyticsagent-lamhjw-sessions"
+
+[tracing]
+experiment_name = "/Shared/agentbricks_traces/analyticsagent-lamhjw"
