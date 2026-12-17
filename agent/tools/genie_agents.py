@@ -13,10 +13,10 @@ from langchain_core.tools import tool
 from langgraph.config import get_stream_writer
 
 
-@lru_cache(maxsize=1)
-def _cached_workspace_client() -> WorkspaceClient:
-    """Cache the Databricks WorkspaceClient so auth is not re-resolved per tool call."""
-    return workspace_client()
+# @lru_cache(maxsize=1)
+# def _cached_workspace_client() -> WorkspaceClient:
+#     """Cache the Databricks WorkspaceClient so auth is not re-resolved per tool call."""
+#     return workspace_client()
 
 
 def _extract_text(parts: Any) -> str:
@@ -51,7 +51,8 @@ async def _query_genie_agent(
     conversation_id: str | None = None,
 ) -> dict[str, Any]:
     """Call Databricks Genie Agent Mode (/responses SSE) and stream intermediate steps."""
-    client = _cached_workspace_client()
+    # client = _cached_workspace_client()
+    client = workspace_client()
     host = client.config.host.rstrip("/")
     url = f"{host}/api/2.0/genie/agents/{space_id}/responses"
     headers = {

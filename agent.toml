@@ -13,3 +13,7 @@ name = "analyticsagent-lamhjw-sessions"
 
 [tracing]
 experiment_name = "/Shared/agentbricks_traces/analyticsagent-lamhjw"
+
+[auth.user]
+required = true
+additional_api_scopes = ["sql"]
