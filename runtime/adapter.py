@@ -137,3 +137,6 @@ async def _serialize_events(async_stream: AsyncIterator[Any]) -> AsyncGenerator[
                         yield {"type": "delta", "content": content, "id": chunk.id}
             except (KeyError, IndexError, TypeError):
                 continue
+        elif mode == "custom":
+            if isinstance(payload, dict):
+                yield payload
